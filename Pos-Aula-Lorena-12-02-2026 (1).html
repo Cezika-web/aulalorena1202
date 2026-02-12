@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Lorena — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Listening & Reading — Accents, Interview e interpretação</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Lorena &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/02/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Aula com revisão de vocabulário (hometown, birthplace, profissões), listening com diferentes sotaques,
+            atividade de entrevista + escrita e leitura com foco em ideia principal (True/False/Not informed).
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, começamos com um <strong>warm-up</strong> falando sobre o Carnaval e sua rotina (gravações da série),
+              e fizemos uma revisão rápida de expressões da aula anterior, como <strong>for short</strong> (apelido/forma curta),
+              além de respostas de conversa como <strong>What about you?</strong> e <strong>Same here</strong>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Em seguida, trabalhamos <strong>listening</strong> com três perfis de pessoas (país de origem, profissão e motivo para estudar inglês).
+              Você identificou informações-chave como <em>hometown</em>, <em>birthplace</em> e áreas/profissões (por exemplo,
+              <em>manager</em>, <em>nurse</em>, <em>information technology</em>, <em>engineering</em>). Também conversamos sobre como o inglês aparece
+              na vida profissional, principalmente em empresas internacionais (videoconferências e comunicação com pessoas de vários países).
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois fizemos uma atividade de <strong>entrevista</strong>: você me entrevistou em inglês e, com as respostas,
+              escreveu um pequeno parágrafo e leu em voz alta. O principal ponto de atenção foi a forma correta de falar
+              <strong>idade</strong> em inglês: usamos o <strong>verbo to be</strong> (ex.: <em>He is forty-nine years old</em>),
+              e não <em>have/has</em>. Também reforçamos a ideia de <strong>third person</strong> com <em>he/she</em>.
+            </p>
+            <p style="margin:0;">
+              Na parte de <strong>reading</strong>, o foco foi entender a <strong>ideia principal</strong> sem precisar ler tudo.
+              O texto falava sobre <strong>accent</strong> (sotaque) e prática de <strong>intonation, rhythm and stress</strong>.
+              Você identificou quais sotaques ouviu (português, chinês e espanhol), apontou o mais difícil e fez exercícios de
+              interpretação no formato <strong>True / False / Not informed</strong>, voltando ao texto quando necessário para confirmar as respostas.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Accent</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) sotaque</em><br>
+                <small>I don’t want to lose my accent completely.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>For short</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) abreviação / “por curto”, forma curta (apelido)</em><br>
+                <small>My name is Lorena, for short “Lu”.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Vocabulário principal (listening e entrevista)</h3>
+            <ul>
+              <li><strong>hometown</strong> – cidade natal</li>
+              <li><strong>birthplace</strong> – lugar onde nasceu</li>
+              <li><strong>nurse</strong> – enfermeira(o)</li>
+              <li><strong>doctor</strong> – médico(a)</li>
+              <li><strong>medicine</strong> – medicina</li>
+              <li><strong>engineering</strong> – engenharia</li>
+              <li><strong>architect</strong> – arquiteto(a)</li>
+              <li><strong>architecture</strong> – arquitetura</li>
+              <li><strong>information technology (IT)</strong> – tecnologia da informação</li>
+              <li><strong>company</strong> – empresa</li>
+              <li><strong>international</strong> – internacional</li>
+              <li><strong>office</strong> – escritório</li>
+              <li><strong>videoconference</strong> – videoconferência</li>
+              <li><strong>to communicate</strong> – se comunicar</li>
+              <li><strong>South America</strong> – América do Sul</li>
+              <li><strong>parents</strong> – pais</li>
+              <li><strong>important</strong> – importante</li>
+              <li><strong>university</strong> – universidade</li>
+            </ul>
+
+            <h3>Leitura (pronúncia e compreensão)</h3>
+            <ul>
+              <li><strong>intonation</strong> – entonação</li>
+              <li><strong>rhythm</strong> – ritmo</li>
+              <li><strong>stress</strong> – acento tônico / ênfase</li>
+              <li><strong>to practice</strong> – praticar</li>
+              <li><strong>to understand</strong> – entender</li>
+              <li><strong>completely</strong> – completamente</li>
+              <li><strong>part of who I am</strong> – parte de quem eu sou</li>
+              <li><strong>repetition</strong> – repetição</li>
+              <li><strong>true / false / not informed</strong> – verdadeiro / falso / não informado</li>
+            </ul>
+
+            <h3>Observação rápida</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.92rem;">
+              Também revisamos respostas de conversa e expressões: <strong>What about you?</strong> e <strong>Same here</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>My name is Lorena, for short “Lu”.</li>
+              <li>Lu, for short.</li>
+              <li>What about you?</li>
+              <li>Same here.</li>
+              <li>Where is your hometown?</li>
+              <li>What is your birthplace?</li>
+              <li>He is forty-nine years old.</li>
+              <li>I actually don’t want to lose my accent completely.</li>
+              <li>It’s important for people to understand.</li>
+              <li>So I practice intonation, rhythm and stress.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li>
+                <strong>Idade em inglês (estrutura correta)</strong><br>
+                ❌ <em>He have forty-nine years.</em><br>
+                ✅ <em>He is forty-nine years old.</em><br>
+                <span style="color:var(--muted);font-size:0.92rem;">
+                  Para idade, usamos <strong>to be</strong> (am/is/are), e não <em>have/has</em>.
+                </span>
+              </li>
+              <li style="margin-top:10px;">
+                <strong>Terceira pessoa: he/she + verbo</strong><br>
+                ❌ <em>He have…</em><br>
+                ✅ <em>He has…</em><br>
+                <span style="color:var(--muted);font-size:0.92rem;">
+                  Quando for usar <em>have</em> (para posse/hábitos), lembre do <strong>has</strong> com <em>he/she/it</em>.
+                  (Mas, para idade, preferimos <em>He is… years old</em>.)
+                </span>
+              </li>
+              <li style="margin-top:10px;">
+                <strong>Leitura em voz alta: entonação e “weak letters”</strong><br>
+                ✅ Ajuste trabalhado: aumentar a entonação em frases longas e manter o ritmo natural, principalmente em palavras como
+                <em>actually</em>, <em>completely</em>, <em>important</em>, <em>understand</em>.
+              </li>
+              <li style="margin-top:10px;">
+                <strong>Interpretação: confirmar no texto</strong><br>
+                ✅ Quando bater dúvida em <em>True/False/Not informed</em>, a estratégia correta é voltar no trecho e procurar a evidência
+                (como você fez ao comparar “80%” no texto).
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- ✅ FIM DA NOVA SEÇÃO -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <!-- Transcrição sem link (apenas botão) -->
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <!-- Vídeo da aula com o link que você mandou -->
+            <a
+              class="media-btn"
+              href="https://youtu.be/ZqbXbpLnFMs"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">58%</span></td>
+                <td class="talk-time">~29 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Lorena</span></td>
+                <td><span class="talk-percent">42%</span></td>
+                <td class="talk-time">~21 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ===== FIM TABELA ===== -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+            <p style="margin:6px 0 0 0;">
+              <!-- Botão de tarefa de casa com link -->
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn secondary"
+                style="padding:8px 12px;border-radius:8px;font-weight:700;"
+              >
+                📝 Sem link nesta aula
+              </a>
+            </p>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
